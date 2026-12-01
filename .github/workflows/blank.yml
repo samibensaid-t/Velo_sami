@@ -1,55 +1,62 @@
 
-name: Extract Android Project
+name: Build VELI SAMI APK
 
 on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  extract:
+  build:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 0
 
-      - name: Extract project
+      - name: Extract ZIP
         run: |
-          ZIP="VELI_SAMI_source-1.zip"
-
-          if [ ! -f "$ZIP" ]; then
-            echo "ERROR: ZIP file not found"
-            exit 1
-          fi
-
           mkdir extracted
-          unzip -q "$ZIP" -d extracted
+          unzip -q VELI_SAMI_source-1.zip -d extracted
 
-          PROJECT_DIR=$(find extracted -type f \
-            \( -name "settings.gradle" -o -name "settings.gradle.kts" \) \
-            -printf '%h\n' | head -n 1)
+          SETTINGS=$(find extracted -name settings.gradle.kts -print -quit)
 
-          if [ -z "$PROJECT_DIR" ]; then
-            echo "ERROR: Android project root not found"
-            find extracted -maxdepth 3 -type f
+          if [ -z "$SETTINGS" ]; then
+            echo "Android project not found"
             exit 1
           fi
 
-          cp -a "$PROJECT_DIR"/. .
-          rm -rf extracted
-          rm "$ZIP"
+          PROJECT_DIR=$(dirname "$SETTINGS")
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
-      - name: Save changes
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK packages
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
-          git add -A
-          git commit -m "Extract Android project" || true
-          git push origin HEAD:main
-          
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build Release APK
+        run: |
+          cd "$PROJECT_DIR"
+          gradle --no-daemon :app:assembleRelease
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: VELI-SAMI-release-apk
+          path: extracted/**/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 14
