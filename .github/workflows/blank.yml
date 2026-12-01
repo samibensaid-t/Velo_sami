@@ -14,18 +14,42 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
-      - name: Extract ZIP and remove archive
+      - name: Extract project
         run: |
-          unzip -o VELI_SAMI_source-1.zip -d extracted
-          cp -a extracted/. .
-          rm -rf extracted
-          rm VELI_SAMI_source-1.zip
+          ZIP="VELI_SAMI_source-1.zip"
 
-      - name: Commit extracted files
+          if [ ! -f "$ZIP" ]; then
+            echo "ERROR: ZIP file not found"
+            exit 1
+          fi
+
+          mkdir extracted
+          unzip -q "$ZIP" -d extracted
+
+          PROJECT_DIR=$(find extracted -type f \
+            \( -name "settings.gradle" -o -name "settings.gradle.kts" \) \
+            -printf '%h\n' | head -n 1)
+
+          if [ -z "$PROJECT_DIR" ]; then
+            echo "ERROR: Android project root not found"
+            find extracted -maxdepth 3 -type f
+            exit 1
+          fi
+
+          cp -a "$PROJECT_DIR"/. .
+          rm -rf extracted
+          rm "$ZIP"
+
+      - name: Save changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add -A
-          git commit -m "Extract Android project and remove ZIP" || true
-          git push
+          git commit -m "Extract Android project" || true
+          git push origin HEAD:main
+          
