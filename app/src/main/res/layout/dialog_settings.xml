@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_bottom_sheet">
+    android:background="@drawable/bg_glass_sheet"
+    android:fillViewport="true"
+    android:overScrollMode="ifContentScrolls"
+    android:clipToPadding="false"
+    android:paddingBottom="24dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -37,12 +41,18 @@
             android:id="@+id/headerFolderSettings"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="?attr/selectableItemBackground"
+            android:background="@drawable/bg_glass_settings_section"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingVertical="12dp">
+            android:paddingVertical="12dp"
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp"
+    android:paddingTop="14dp"
+    android:paddingBottom="14dp"
+    android:layout_marginTop="10dp"
+    android:layout_marginBottom="12dp">
 
             <TextView
                 android:layout_width="0dp"
@@ -77,7 +87,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginVertical="6dp"
-                android:background="@color/surface_elevated"
+                android:background="@drawable/bg_glass_settings_row"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center_vertical"
@@ -161,13 +171,16 @@
                     android:textSize="18sp" />
             </LinearLayout>
 
-            <CheckBox
+            <com.google.android.material.switchmaterial.SwitchMaterial
                 android:id="@+id/cbAbsenceNotifEnabled"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:text="@string/absence_notif_enabled_title"
-                android:textColor="@color/text_primary" />
+                android:textColor="@color/glass_text_primary"
+    app:useMaterialThemeColors="false"
+    app:trackTint="@color/glass_switch_track_tint"
+    app:thumbTint="@color/glass_switch_thumb_tint" />
 
             <!-- Grid Columns Slider (2..10 videos horizontally inside folders) -->
             <LinearLayout
@@ -208,8 +221,12 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:max="8"
-                    android:progressTint="@color/accent_orange"
-                    android:thumbTint="@color/accent_orange" />
+    android:progressDrawable="@drawable/bg_glass_slider_progress"
+    android:thumb="@drawable/bg_glass_seekbar_thumb"
+    android:splitTrack="false"
+    android:minHeight="4dp"
+    android:maxHeight="4dp"
+    android:thumbOffset="0dp" />
             </LinearLayout>
 
             <com.google.android.material.button.MaterialButton
@@ -220,7 +237,7 @@
                 android:layout_marginTop="10dp"
                 android:layout_marginBottom="4dp"
                 android:text="@string/manage_hidden_folders"
-                android:textColor="@color/text_primary"
+                android:textColor="@color/glass_text_primary"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 app:backgroundTint="@color/surface_elevated"
@@ -230,30 +247,40 @@
                 app:iconPadding="10dp"
                 app:iconTint="@color/accent_orange"
                 app:strokeColor="@color/accent_orange"
-                app:strokeWidth="1dp" />
+                app:strokeWidth="1dp"
+    android:background="@drawable/bg_glass_btn_secondary" />
 
-            <CheckBox
+            <com.google.android.material.switchmaterial.SwitchMaterial
                 android:id="@+id/cbLoopFolderForward"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:text="@string/loop_folder_forward"
-                android:textColor="@color/text_primary" />
+                android:textColor="@color/glass_text_primary"
+    app:useMaterialThemeColors="false"
+    app:trackTint="@color/glass_switch_track_tint"
+    app:thumbTint="@color/glass_switch_thumb_tint" />
 
-            <CheckBox
+            <com.google.android.material.switchmaterial.SwitchMaterial
                 android:id="@+id/cbLoopFolderBackward"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/loop_folder_backward"
-                android:textColor="@color/text_primary" />
+                android:textColor="@color/glass_text_primary"
+    app:useMaterialThemeColors="false"
+    app:trackTint="@color/glass_switch_track_tint"
+    app:thumbTint="@color/glass_switch_thumb_tint" />
 
-            <androidx.appcompat.widget.SwitchCompat
+            <com.google.android.material.switchmaterial.SwitchMaterial
                 android:id="@+id/switchDarkMode"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="@string/dark_mode_enabled"
-                android:textColor="@color/text_primary" />
+                android:textColor="@color/glass_text_primary"
+    app:useMaterialThemeColors="false"
+    app:trackTint="@color/glass_switch_track_tint"
+    app:thumbTint="@color/glass_switch_thumb_tint" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnResetWatched"
@@ -262,7 +289,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="@string/reset_watched"
-                android:textColor="@color/accent_orange" />
+                android:textColor="@color/glass_text_primary"
+    android:background="@drawable/bg_glass_btn_secondary" />
         </LinearLayout>
 
         <View
@@ -277,12 +305,18 @@
             android:id="@+id/headerVideoSettings"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="?attr/selectableItemBackground"
+            android:background="@drawable/bg_glass_settings_section"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingVertical="12dp">
+            android:paddingVertical="12dp"
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp"
+    android:paddingTop="14dp"
+    android:paddingBottom="14dp"
+    android:layout_marginTop="14dp"
+    android:layout_marginBottom="16dp">
 
             <TextView
                 android:layout_width="0dp"
@@ -331,44 +365,58 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/display_mode_fit"
-                    android:textColor="@color/text_primary" />
+                    android:textColor="@color/glass_text_primary"
+    app:buttonTint="@color/glass_gold_start" />
 
                 <RadioButton
                     android:id="@+id/rbModeCover"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/display_mode_cover"
-                    android:textColor="@color/text_primary" />
+                    android:textColor="@color/glass_text_primary"
+    app:buttonTint="@color/glass_gold_start" />
             </RadioGroup>
 
-            <CheckBox
+            <com.google.android.material.switchmaterial.SwitchMaterial
                 android:id="@+id/cbLoop"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:text="@string/loop_enabled"
-                android:textColor="@color/text_primary" />
+                android:textColor="@color/glass_text_primary"
+    app:useMaterialThemeColors="false"
+    app:trackTint="@color/glass_switch_track_tint"
+    app:thumbTint="@color/glass_switch_thumb_tint" />
 
-            <CheckBox
+            <com.google.android.material.switchmaterial.SwitchMaterial
                 android:id="@+id/cbOverlayInfo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/overlay_info_enabled"
-                android:textColor="@color/text_primary" />
+                android:textColor="@color/glass_text_primary"
+    app:useMaterialThemeColors="false"
+    app:trackTint="@color/glass_switch_track_tint"
+    app:thumbTint="@color/glass_switch_thumb_tint" />
 
-            <CheckBox
+            <com.google.android.material.switchmaterial.SwitchMaterial
                 android:id="@+id/cbContinueWatching"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/continue_watching_setting"
-                android:textColor="@color/text_primary" />
+                android:textColor="@color/glass_text_primary"
+    app:useMaterialThemeColors="false"
+    app:trackTint="@color/glass_switch_track_tint"
+    app:thumbTint="@color/glass_switch_thumb_tint" />
 
-            <CheckBox
+            <com.google.android.material.switchmaterial.SwitchMaterial
                 android:id="@+id/cbShowWatchedDotInPlayer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/show_watched_dot_player"
-                android:textColor="@color/text_primary" />
+                android:textColor="@color/glass_text_primary"
+    app:useMaterialThemeColors="false"
+    app:trackTint="@color/glass_switch_track_tint"
+    app:thumbTint="@color/glass_switch_thumb_tint" />
 
             <!-- Dropdown-style Inactivity Limit selector -->
             <LinearLayout
@@ -376,7 +424,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:background="@color/surface_elevated"
+                android:background="@drawable/bg_glass_settings_row"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center_vertical"
@@ -435,7 +483,13 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/cancel"
-                android:textColor="@color/text_secondary" />
+                android:textColor="@color/glass_text_primary"
+    android:background="@drawable/bg_glass_btn_secondary"
+    android:layout_marginStart="8dp"
+    android:layout_marginEnd="8dp"
+    android:minHeight="48dp"
+    android:paddingStart="24dp"
+    android:paddingEnd="24dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnApply"
@@ -444,7 +498,12 @@
                 android:layout_marginStart="8dp"
                 android:backgroundTint="@color/accent_orange"
                 android:text="@string/apply"
-                android:textColor="@color/text_primary" />
+                android:textColor="@color/glass_gold_text_dark"
+    android:background="@drawable/bg_glass_btn_primary"
+    android:layout_marginEnd="8dp"
+    android:minHeight="48dp"
+    android:paddingStart="24dp"
+    android:paddingEnd="24dp" />
         </LinearLayout>
     </LinearLayout>
-</ScrollView>
+</androidx.core.widget.NestedScrollView>

@@ -69,8 +69,8 @@ object SettingsDialogHelper {
                 .show()
         }
 
-        val cbAbsenceNotifEnabled = view.findViewById<CheckBox>(R.id.cbAbsenceNotifEnabled)
-        val cbContinueWatching = view.findViewById<CheckBox>(R.id.cbContinueWatching)
+        val cbAbsenceNotifEnabled = view.findViewById<android.widget.CompoundButton>(R.id.cbAbsenceNotifEnabled)
+        val cbContinueWatching = view.findViewById<android.widget.CompoundButton>(R.id.cbContinueWatching)
         val seekGridColumns = view.findViewById<SeekBar>(R.id.seekSettingsGridColumns)
         val tvGridColumnsValue = view.findViewById<TextView>(R.id.tvSettingsGridColumnsValue)
         val prevGridCols = settingsManager.folderGridColumns.coerceIn(2, 10)
@@ -86,17 +86,17 @@ object SettingsDialogHelper {
             override fun onStopTrackingTouch(seekBar: SeekBar?) {}
         })
         val btnManageHiddenFolders = view.findViewById<MaterialButton>(R.id.btnManageHiddenFolders)
-        val cbLoopFolderForward = view.findViewById<CheckBox>(R.id.cbLoopFolderForward)
-        val cbLoopFolderBackward = view.findViewById<CheckBox>(R.id.cbLoopFolderBackward)
+        val cbLoopFolderForward = view.findViewById<android.widget.CompoundButton>(R.id.cbLoopFolderForward)
+        val cbLoopFolderBackward = view.findViewById<android.widget.CompoundButton>(R.id.cbLoopFolderBackward)
         val rowInactivityLimit = view.findViewById<LinearLayout>(R.id.rowInactivityLimit)
         val tvSelectedInactivity = view.findViewById<TextView>(R.id.tvSelectedInactivity)
-        val switchDarkMode = view.findViewById<SwitchCompat>(R.id.switchDarkMode)
+        val switchDarkMode = view.findViewById<android.widget.CompoundButton>(R.id.switchDarkMode)
         val btnResetWatched = view.findViewById<MaterialButton>(R.id.btnResetWatched)
 
         val rgDisplayMode = view.findViewById<RadioGroup>(R.id.rgDisplayMode)
-        val cbLoop = view.findViewById<CheckBox>(R.id.cbLoop)
-        val cbOverlayInfo = view.findViewById<CheckBox>(R.id.cbOverlayInfo)
-        val cbShowWatchedDot = view.findViewById<CheckBox>(R.id.cbShowWatchedDotInPlayer)
+        val cbLoop = view.findViewById<android.widget.CompoundButton>(R.id.cbLoop)
+        val cbOverlayInfo = view.findViewById<android.widget.CompoundButton>(R.id.cbOverlayInfo)
+        val cbShowWatchedDot = view.findViewById<android.widget.CompoundButton>(R.id.cbShowWatchedDotInPlayer)
 
         val btnCancel = view.findViewById<MaterialButton>(R.id.btnCancel)
         val btnApply = view.findViewById<MaterialButton>(R.id.btnApply)

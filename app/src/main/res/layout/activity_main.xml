@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_dark">
+    android:background="@drawable/bg_glass_screen">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -13,7 +13,7 @@
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="60dp"
-            android:background="@color/surface_dark"
+            android:background="@drawable/bg_glass_header"
             android:paddingHorizontal="16dp">
 
             <TextView
@@ -24,9 +24,11 @@
                 android:layout_centerVertical="true"
                 android:layout_toStartOf="@id/btnSettings"
                 android:text="@string/app_name"
-                android:textColor="@color/text_primary"
+                android:textColor="@color/glass_text_primary"
                 android:textSize="20sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+    android:layout_marginStart="12dp"
+    android:layout_marginEnd="12dp" />
 
             <ImageButton
                 android:id="@+id/btnSettings"
@@ -34,11 +36,11 @@
                 android:layout_height="44dp"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
-                android:background="?attr/selectableItemBackgroundBorderless"
+                android:background="@drawable/bg_glass_circle"
                 android:contentDescription="@string/settings_desc"
                 android:padding="10dp"
                 android:src="@drawable/ic_settings"
-                app:tint="@color/text_primary" />
+                app:tint="@color/glass_text_primary" />
         </RelativeLayout>
 
         <View
@@ -99,3 +101,4 @@
         android:indeterminateTint="@color/accent_orange"
         android:visibility="gone" />
 </FrameLayout>
+<!-- glass_sami_title_gap_5dp -->

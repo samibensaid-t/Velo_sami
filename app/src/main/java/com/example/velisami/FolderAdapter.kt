@@ -74,7 +74,7 @@ class FolderAdapter(
             if (card != null) {
                 val density = ctx.resources.displayMetrics.density
                 if (folder.bucketId == VideoRepository.ALL_VIDEOS_BUCKET_ID) {
-                    card.strokeColor = Color.parseColor("#FF6B00")
+                    card.strokeColor = Color.parseColor("#E2B87A")
                     card.strokeWidth = (1.5f * density).toInt()
                 } else {
                     card.strokeColor = ContextCompat.getColor(ctx, R.color.divider_dark)

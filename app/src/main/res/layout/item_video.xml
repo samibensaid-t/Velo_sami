@@ -1,189 +1,26 @@
-<?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/black">
-
-    <!-- STRICT VIDEO SIZING: match_parent x match_parent, zero padding, zero margin, zero manual translation/scale -->
-    <androidx.media3.ui.PlayerView
-        android:id="@+id/playerView"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/black"
-        app:resize_mode="fit"
-        app:shutter_background_color="@color/black"
-        app:surface_type="texture_view"
-        app:use_controller="false" />
-
-    <!-- Transparent gesture capture overlay -->
-    <View
-        android:id="@+id/gestureOverlay"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@android:color/transparent"
-        android:clickable="true"
-        android:focusable="true" />
-
-    <!-- Orange watched dot + one-time info icon -->
-    <LinearLayout
-        android:id="@+id/watchedIndicatorContainer"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="top|right"
-        android:layout_marginTop="42dp"
-        android:layout_marginRight="66dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <ImageView
-            android:id="@+id/ivWatchedHint"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:layout_marginRight="6dp"
-            android:background="@drawable/bg_circle_button"
-            android:contentDescription="@string/watched_hint_desc"
-            android:padding="2dp"
-            android:src="@drawable/ic_info"
-            android:visibility="gone"
-            app:tint="@color/accent_orange" />
-
-        <View
-            android:id="@+id/viewWatchedDot"
-            android:layout_width="12dp"
-            android:layout_height="12dp"
-            android:background="@drawable/ic_watched_dot"
-            android:contentDescription="@string/watched_badge_desc"
-            android:visibility="gone" />
+<?xml version='1.0' encoding='utf-8'?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/black">
+    <androidx.media3.ui.PlayerView android:id="@+id/playerView" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/black" app:resize_mode="fit" app:shutter_background_color="@color/black" app:surface_type="texture_view" app:use_controller="false" />
+    <View android:id="@+id/gestureOverlay" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@android:color/transparent" android:clickable="true" android:focusable="true" />
+    <LinearLayout android:id="@+id/watchedIndicatorContainer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="top|right" android:layout_marginTop="42dp" android:layout_marginRight="66dp" android:gravity="center_vertical" android:orientation="horizontal">
+        <ImageView android:id="@+id/ivWatchedHint" android:layout_width="20dp" android:layout_height="20dp" android:layout_marginRight="6dp" android:background="@drawable/bg_circle_button" android:contentDescription="@string/watched_hint_desc" android:padding="2dp" android:src="@drawable/ic_info" android:visibility="gone" app:tint="@color/accent_orange" />
+        <View android:id="@+id/viewWatchedDot" android:layout_width="12dp" android:layout_height="12dp" android:background="@drawable/ic_watched_dot" android:contentDescription="@string/watched_badge_desc" android:visibility="gone" />
     </LinearLayout>
-
-    <!-- Temporary 2x speed indicator -->
-    <TextView
-        android:id="@+id/tvSpeedBadge"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="top|center_horizontal"
-        android:layout_marginTop="42dp"
-        android:background="@drawable/bg_chip_dark"
-        android:paddingHorizontal="14dp"
-        android:paddingVertical="6dp"
-        android:text="@string/speed_2x"
-        android:textColor="@color/accent_orange"
-        android:textSize="13sp"
-        android:textStyle="bold"
-        android:visibility="gone" />
-
-    <!-- Center play/pause flash indicator -->
-    <ImageView
-        android:id="@+id/ivPlayPauseState"
-        android:layout_width="72dp"
-        android:layout_height="72dp"
-        android:layout_gravity="center"
-        android:background="@drawable/bg_circle_button"
-        android:contentDescription="@null"
-        android:padding="16dp"
-        android:src="@drawable/ic_play"
-        android:visibility="gone" />
-
-    <!-- Graceful error overlay for corrupted/unsupported files -->
-    <LinearLayout
-        android:id="@+id/errorContainer"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:background="@drawable/bg_chip_dark"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:padding="20dp"
-        android:visibility="gone">
-
-        <ImageView
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:contentDescription="@null"
-            android:src="@drawable/ic_video_error" />
-
-        <TextView
-            android:id="@+id/tvErrorMessage"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:gravity="center"
-            android:text="@string/playback_error"
-            android:textColor="#FFFFFF"
-            android:textSize="14sp" />
+    <TextView android:id="@+id/tvSpeedBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="top|center_horizontal" android:layout_marginTop="42dp" android:background="@drawable/bg_chip_dark" android:paddingHorizontal="14dp" android:paddingVertical="6dp" android:text="@string/speed_2x" android:textColor="@color/accent_orange" android:textSize="13sp" android:textStyle="bold" android:visibility="gone" />
+    <ImageView android:id="@+id/ivPlayPauseState" android:layout_width="72dp" android:layout_height="72dp" android:layout_gravity="center" android:background="@drawable/bg_circle_button" android:contentDescription="@null" android:padding="16dp" android:src="@drawable/ic_play" android:visibility="gone" />
+    <LinearLayout android:id="@+id/errorContainer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:background="@drawable/bg_chip_dark" android:gravity="center" android:orientation="vertical" android:padding="20dp" android:visibility="gone">
+        <ImageView android:layout_width="40dp" android:layout_height="40dp" android:contentDescription="@null" android:src="@drawable/ic_video_error" />
+        <TextView android:id="@+id/tvErrorMessage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center" android:text="@string/playback_error" android:textColor="@color/glass_text_primary" android:textSize="14sp" />
     </LinearLayout>
-
-    <!-- Bottom controls & optional info overlay (auto-hides after 5 seconds) -->
-    <LinearLayout
-        android:id="@+id/controlsContainer"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom"
-        android:background="@drawable/bg_controls_gradient"
-        android:orientation="vertical"
-        android:paddingHorizontal="16dp"
-        android:paddingTop="12dp"
-        android:paddingBottom="24dp">
-
-        <LinearLayout
-            android:id="@+id/infoOverlay"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingBottom="8dp">
-
-            <TextView
-                android:id="@+id/tvVideoTitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvVideoDetails"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:textColor="#CCFFFFFF"
-                android:textSize="12sp" />
+    <LinearLayout android:id="@+id/controlsContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:background="@drawable/bg_controls_gradient" android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingTop="12dp" android:paddingBottom="24dp">
+        <LinearLayout android:id="@+id/infoOverlay" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="8dp">
+            <TextView android:id="@+id/tvVideoTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="@color/glass_text_primary" android:textSize="15sp" android:textStyle="bold" />
+            <TextView android:id="@+id/tvVideoDetails" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:ellipsize="end" android:maxLines="1" android:textColor="#CCFFFFFF" android:textSize="12sp" />
         </LinearLayout>
-
-        <SeekBar
-            android:id="@+id/seekBar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:progressBackgroundTint="#66FFFFFF"
-            android:progressTint="@color/accent_orange"
-            android:thumbTint="@color/accent_orange" />
-
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp">
-
-            <TextView
-                android:id="@+id/tvCurrentTime"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentStart="true"
-                android:text="00:00"
-                android:textColor="#FFFFFF"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/tvTotalTime"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:text="00:00"
-                android:textColor="#CCFFFFFF"
-                android:textSize="12sp" />
+        <SeekBar android:id="@+id/seekBar" android:layout_width="match_parent" android:layout_height="wrap_content" android:progressBackgroundTint="#66FFFFFF" android:progressTint="@color/accent_orange" android:thumbTint="@color/accent_orange" android:thumb="@drawable/bg_glass_seekbar_thumb" />
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp">
+            <TextView android:id="@+id/tvCurrentTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentStart="true" android:text="00:00" android:textColor="#FFFFFF" android:textSize="12sp" android:shadowColor="#CC000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="4" />
+            <TextView android:id="@+id/tvTotalTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="00:00" android:textColor="#FFFFFF" android:textSize="12sp" android:shadowColor="#CC000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="4" />
         </RelativeLayout>
     </LinearLayout>
 </FrameLayout>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Base dark charcoal gradient -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="@color/glass_bg_top"
+                android:centerColor="@color/glass_bg_dark"
+                android:endColor="@color/glass_bg_bottom"
+                android:type="linear" />
+        </shape>
+    </item>
+    <!-- Soft warm gold ambient bloom (top-end) so glass visibly refracts light -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="65%p"
+                android:centerX="0.88"
+                android:centerY="0.10"
+                android:startColor="@color/glass_orb_gold"
+                android:endColor="@color/glass_orb_transparent" />
+        </shape>
+    </item>
+    <!-- Soft cool slate ambient bloom (bottom-start) for balanced frosted depth -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="70%p"
+                android:centerX="0.12"
+                android:centerY="0.85"
+                android:startColor="@color/glass_orb_cool"
+                android:endColor="@color/glass_orb_transparent" />
+        </shape>
+    </item>
+</layer-list>

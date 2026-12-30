@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <color name="bg_dark">#0D0D0D</color>
     <color name="surface_dark">#1A1A1A</color>
@@ -12,4 +12,48 @@
     <color name="overlay_scrim">#99000000</color>
     <color name="black">#000000</color>
     <color name="launcher_bg">#121212</color>
+    <color name="glass_bg_dark">#161718</color>
+    <color name="glass_bg_top">#1D1E21</color>
+    <color name="glass_bg_bottom">#111214</color>
+    <color name="glass_surface">#22FFFFFF</color>
+    <color name="glass_surface_strong">#33FFFFFF</color>
+    <color name="glass_surface_soft">#14FFFFFF</color>
+    <color name="glass_surface_sheet">#E61A1B1D</color>
+    <color name="glass_surface_sheet_end">#EE121316</color>
+    <color name="glass_surface_header_start">#EB1D1E21</color>
+    <color name="glass_surface_header_end">#D9161719</color>
+    <color name="glass_surface_nav">#CC1E1F21</color>
+    <color name="glass_surface_row">#1FFFFFFF</color>
+    <color name="glass_stroke">#38FFFFFF</color>
+    <color name="glass_stroke_strong">#4DFFFFFF</color>
+    <color name="glass_divider">#1FFFFFFF</color>
+    <color name="glass_highlight_rim">#4DFFFFFF</color>
+    <color name="glass_card_sheen_start">#30FFFFFF</color>
+    <color name="glass_card_sheen_mid">#1CFFFFFF</color>
+    <color name="glass_card_sheen_end">#10FFFFFF</color>
+    <color name="glass_orb_gold">#24FF6B00</color>
+    <color name="glass_orb_cool">#1A7C93B0</color>
+    <color name="glass_orb_transparent">#00000000</color>
+    <color name="glass_gold_start">#FF6B00</color>
+    <color name="glass_gold_end">#E05A00</color>
+    <color name="glass_gold_tint">#33FF6B00</color>
+    <color name="glass_gold_stroke">#80FF6B00</color>
+    <color name="glass_gold_text_dark">#FFFFFF</color>
+    <color name="glass_text_primary">#FFFFFF</color>
+    <color name="glass_text_secondary">#B8B8B8</color>
+    <color name="glass_text_muted">#80FFFFFF</color>
+    <color name="glass_ripple">#33FFFFFF</color>
+    <color name="glass_ripple_gold">#40FF6B00</color>
+    <color name="glass_thumb_scrim_top">#00000000</color>
+    <color name="glass_thumb_scrim_bottom">#CC121316</color>
+    <color name="glass_switch_unchecked_track">#40FFFFFF</color>
+    <color name="glass_switch_unchecked_thumb">#FFDCDCDC</color>
+    <color name="glass_player_btn_start">#991E1F23</color>
+    <color name="glass_player_btn_end">#73121316</color>
+    <color name="glass_player_pill_start">#801B1C1F</color>
+    <color name="glass_player_pill_end">#59121316</color>
+    <color name="glass_player_orb_start">#80222326</color>
+    <color name="glass_player_orb_end">#99121316</color>
+    <color name="glass_player_stroke">#40FFFFFF</color>
+    <color name="glass_heart_outline_tint">#FFFFFF</color>
 </resources>

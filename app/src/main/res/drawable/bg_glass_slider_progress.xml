@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@android:id/background"
+        android:gravity="center_vertical">
+        <shape android:shape="rectangle">
+            <size android:height="4dp" />
+            <solid android:color="@color/glass_surface_strong" />
+            <corners android:radius="999dp" />
+        </shape>
+    </item>
+    <item
+        android:id="@android:id/progress"
+        android:gravity="center_vertical">
+        <clip>
+            <shape android:shape="rectangle">
+                <size android:height="4dp" />
+                <gradient
+                    android:angle="0"
+                    android:startColor="@color/glass_gold_start"
+                    android:endColor="@color/glass_gold_end"
+                    android:type="linear" />
+                <corners android:radius="999dp" />
+            </shape>
+        </clip>
+    </item>
+</layer-list>

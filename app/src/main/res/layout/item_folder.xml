@@ -4,10 +4,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="6dp"
-    app:cardBackgroundColor="@color/surface_dark"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="2dp"
-    app:strokeColor="@color/divider_dark"
+    app:cardBackgroundColor="@color/glass_surface"
+    app:cardCornerRadius="24dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/glass_stroke"
     app:strokeWidth="1dp">
 
     <FrameLayout
@@ -48,7 +48,7 @@
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textColor="@color/text_primary"
+                android:textColor="@color/glass_text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -57,7 +57,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:textColor="@color/text_secondary"
+                android:textColor="@color/glass_text_secondary"
                 android:textSize="13sp" />
 
             <TextView
@@ -68,7 +68,7 @@
                 android:layout_marginTop="2dp"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textColor="@color/text_secondary"
+                android:textColor="@color/glass_text_secondary"
                 android:textSize="11sp" />
         </LinearLayout>
 
@@ -93,6 +93,7 @@
             android:layout_margin="6dp"
             android:contentDescription="@string/pin_badge_desc"
             android:src="@drawable/ic_pin"
-            android:visibility="gone" />
+            android:visibility="gone"
+    app:tint="@color/glass_gold_start" />
     </FrameLayout>
 </com.google.android.material.card.MaterialCardView>
